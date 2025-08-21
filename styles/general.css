@@ -9,6 +9,7 @@
 body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  background-color: rgb(222, 228, 230);
 }
 
 img, picture, video, canvas, svg {
