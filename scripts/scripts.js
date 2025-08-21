@@ -17,3 +17,25 @@ addBookToLibrary("Divine Rivals", "Rebecca Ross", "350", "read");
 addBookToLibrary("Catching Fire", "Suzanne Collins", "400", "Not yet read");
 
 console.log(myLibrary);
+
+function displayBook(arr){
+  const libraryContainer = document.getElementById('library');
+
+  arr.forEach(book => {
+    const bookContainer = document.createElement('div');
+    bookContainer.classList.add('book-container');
+
+    bookContainer.innerHTML = `
+    <div class="book-container">
+    <div class="book-title">${book.title}</div>
+    <p> <span class="book">Author:</span> <span class="book-info">${book.author}</span> </p>
+    <p><span class="book">Pages:</span> <span class="book-info">${book.pages}</span></p>
+    <p><span class="book">Read status:</span> <span class="book-info">${book.read}</span></p> 
+    </div>
+    `;
+
+    libraryContainer.appendChild(bookContainer);
+  });
+}
+
+displayBook(myLibrary);
