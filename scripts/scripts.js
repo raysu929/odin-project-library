@@ -1,4 +1,4 @@
-const myLibrary = [];
+let myLibrary = [];
 
 function Book(title, author, pages, read,stars) {
   this.id = crypto.randomUUID();
@@ -31,12 +31,29 @@ const libraryContainer = document.getElementById("library");
     <div><span class="book">Pages:</span> <span class="book-info">${book.pages}</span></div>
     <div><span class="book">Read status:</span> <span class="book-info">${book.read}</span></div> 
     <div><span class="book">Stars:</span> <span class="book-info">${book.stars}</span></div>
-    <button class="remove-button">Remove</button>
+    <button class="remove-button" data-id="${book.id}">Remove</button>
     `;
 
     libraryContainer.appendChild(bookContainer);
   });
 }
 
-displayBook(myLibrary);
+function deleteButton() {
+const button = document.querySelectorAll('.remove-button');
+button.forEach(button => {
+  button.addEventListener("click", (e) => {
+    const bookId = e.target.dataset.id;
+    myLibrary = myLibrary.filter(book => book.id !== bookId);
+    updateLibrary();
+  });
+});
+}
 
+function updateLibrary() {
+  document.getElementById('library').innerHTML = '';
+  displayBook(myLibrary);
+  deleteButton();
+}
+
+displayBook(myLibrary);
+deleteButton();
