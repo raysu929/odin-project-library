@@ -1,7 +1,7 @@
 #library{
    display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 350px));
-  grid-template-rows: repeat(2, 230px);
+  grid-template-rows: repeat(2, 250px);
   gap: 10px;
   justify-content: center;
 }
@@ -34,7 +34,7 @@ transition: color o.15s;
 }
 
 .book-title:hover{
-  color: rgb(253, 224, 2);
+  color: rgb(251, 222, 3);
 }
 
 .book{
@@ -56,4 +56,21 @@ font-family: "Caveat", cursive;
 
 .book-info:hover{
     color: rgb(176, 88, 59);
+}
+
+.remove-button{
+  display: flex;
+justify-self: end;
+  border: none;
+  background-color: rgb(137, 202, 99);
+  color: rgb(13, 99, 77);
+  border-radius: 4px;
+  padding:0 10px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.remove-button:hover{
+  background-color: red;
+  color: white;
 }
