@@ -43,6 +43,7 @@ font-size: 1.1rem;
 transition: color o.15s;
 }
 
+.book-form-info:hover,
 .book:hover{
   color:rgb(55, 55, 56);
 }

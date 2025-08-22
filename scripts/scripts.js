@@ -57,3 +57,24 @@ function updateLibrary() {
 
 displayBook(myLibrary);
 deleteButton();
+
+function addButton(){
+  const add = document.querySelector('.add-button');
+  const popupForm = document.querySelector('.modal-overlay');
+
+  add.addEventListener("click", () => {
+popupForm.style.display = 'flex';
+  });
+}
+
+function closeFormButton(){
+  const closeBtn = document.querySelector('.close-form-button');
+  const modal = document.querySelector('.modal-overlay');
+  
+  closeBtn.addEventListener('click', () => {
+modal.style.display = 'none';
+  })
+}
+
+addButton();
+closeFormButton();

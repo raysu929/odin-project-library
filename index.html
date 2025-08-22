@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quintessential&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,12 +14,31 @@
   <link rel="stylesheet" href="styles/book.css">
   <link rel="stylesheet" href="styles/general.css">
   <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/form.css">
 </head>
 <body>
   <div class="header-container">
   <div class="header">Book Library</div>
   <button class="add-button"><span class="material-symbols-outlined add">add</span>
   </button>
+<div class="modal-overlay">
+  <div class="popup-form">
+    <form>
+      <label for="title" class="book-form-info">Book title:</label>
+      <input type="text" id="title" name="title">
+      <label for="author" class="book-form-info">Author:</label>
+      <input type="text" id="author" name="author">
+      <label for="pages" class="book-form-info">Pages:</label>
+      <input type="number" id="pages" name="pages">
+      <label for="read" class="book-form-info">Have you read this?</label>
+      <input type="text" id="read" name="read">
+      <label for="stars" class="book-form-info">Stars:</label>
+      <input type="text" id="stars" name="stars">
+      <button type="submit" class="book-form-info add-form-btn">Add</button>
+    </form>
+<button class="close-form-button">X</button>
+  </div>
+  </div>
   </div>
   <div id="library"></div>
   <script type="module" src="scripts/scripts.js"></script>
