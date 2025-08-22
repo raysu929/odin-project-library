@@ -33,15 +33,16 @@ input:focus{
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   border: none;
-    background-color: rgb(137, 202, 99);
-  color: rgb(13, 99, 77);
+  background-color: rgb(191, 234, 255);
   border-radius: 5px;
   width: 100px;
   margin-left: 80px;
   cursor: pointer;
+  transform: background-color color transform 0.15s;
 }
 
 .add-form-btn:hover{
-  color: white;
-  background-color: rgb(71, 196, 250);
+  color: black;
+  background-color: rgb(144, 213, 248);
+  transform: scale(1.10);
 }
