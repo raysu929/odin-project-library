@@ -1,12 +1,14 @@
 let myLibrary = [];
 
-function Book(title, author, pages, read,stars) {
+class Book {
+  constructor(title, author, pages, read,stars){
   this.id = crypto.randomUUID();
   this.title = title;
   this.author = author;
   this.pages = pages;
   this.read = read;
   this.stars = stars;
+  }
 }
 
 function addBookToLibrary(title, author, pages, read, stars) {
