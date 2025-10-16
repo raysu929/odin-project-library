@@ -19,19 +19,19 @@
 <body>
   <div class="header-container">
   <div class="header">Book Library</div>
-  <button class="add-button"><span class="material-symbols-outlined add">add</span>
+  <button type="submit" class="add-button"><span class="material-symbols-outlined add">add</span>
   </button>
 <div class="modal-overlay">
   <div class="popup-form">
     <form class="book-form">
       <label for="title" class="book-form-info">Book title:</label>
-      <input type="text" id="title" name="title">
+      <input type="text" id="title" name="title" required>
       <label for="author" class="book-form-info">Author:</label>
-      <input type="text" id="author" name="author">
+      <input type="text" id="author" name="author" required>
       <label for="pages" class="book-form-info">Pages:</label>
-      <input type="number" id="pages" name="pages">
+      <input type="number" id="pages" name="pages" required>
       <label for="read" class="book-form-info">Have you read this?</label>
-      <input type="text" id="read" name="read">
+      <input type="text" id="read" name="read" required>
       <label for="stars" class="book-form-info">Stars:</label>
       <input type="text" id="stars" name="stars">
       <button type="submit" class="book-form-info add-form-btn">Add</button>

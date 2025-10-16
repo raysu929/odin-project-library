@@ -89,17 +89,60 @@ closeFormButton();
 const form = document.querySelector('.book-form');
 const modal = document.querySelector('.modal-overlay');
 
-form.addEventListener('submit', function(e){
+const titleInput = document.getElementById("title");
+  const authorInput = document.getElementById("author");
+  const pagesInput = document.getElementById("pages");
+  const readInput = document.getElementById("read");
+  const starsInput = document.getElementById("stars");
+
+  
+  titleInput.addEventListener("input", () => {
+    if(titleInput.value.trim() === ""){
+      titleInput.setCustomValidity("Please enter a title!");
+    }else{
+      titleInput.setCustomValidity("");
+    }
+  });
+
+  
+  authorInput.addEventListener("input", () => {
+    if (authorInput.value.trim() === "") {
+      authorInput.setCustomValidity("Please enter the authors name!");
+    } else {
+      authorInput.setCustomValidity("");
+    }
+  });
+
+  pagesInput.addEventListener("input", () => {
+    if (pagesInput.validity.badInput || pagesInput.validity.valueMissing) {
+      pagesInput.setCustomValidity("Please enter the number of pages!");
+    } else {
+      pagesInput.setCustomValidity("");
+    }
+  });
+
+  readInput.addEventListener("input", () => {
+    if (readInput.value.trim() === "") {
+      readInput.setCustomValidity("Please enter !");
+    } else {
+      readInput.setCustomValidity("");
+    }
+  });
+
+form.addEventListener("submit", (e) => {
+  if (!form.reportValidity()) {
+    e.preventDefault();
+    return;
+  }
   e.preventDefault();
 
-  const title = document.getElementById("title").value;
-  const author = document.getElementById("author").value;
-  const pages = document.getElementById("pages").value;
-  const read = document.getElementById("read").value;
-  const stars = document.getElementById("stars").value;
+  const title = titleInput.value;
+  const author = authorInput.value;
+  const pages = pagesInput.value;
+  const read = readInput.value;
+  const stars = starsInput.value;
 
   const newBook = new Book(title, author, pages, read, stars);
-
   myLibrary.push(newBook);
   updateLibrary();
   form.reset();
